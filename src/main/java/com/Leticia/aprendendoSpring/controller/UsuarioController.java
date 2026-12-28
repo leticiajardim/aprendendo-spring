@@ -23,10 +23,12 @@ public class UsuarioController {
     private final JwtUtil jwtUtil;
 
     @PostMapping
+
     public ResponseEntity<Usuario> salvaUsuario(@RequestBody Usuario usuario){
          return ResponseEntity.ok(usuarioService.salvaUsuario(usuario));
     }
     @PostMapping("/login")
+
     public String login(@RequestBody UsuarioDto usuarioDto){
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(usuarioDto.getEmail(),
